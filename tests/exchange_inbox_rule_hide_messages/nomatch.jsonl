@@ -1,0 +1,3 @@
+{"_case": "뉴스레터를 Archive로 이동 (읽음 처리 없음)", "EventTime": "2026-12-08T02:11:00Z", "Operation": "New-InboxRule", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"MoveToFolder": "Archive"}}
+{"_case": "읽음 처리만", "EventTime": "2026-12-08T02:11:00Z", "Operation": "New-InboxRule", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"MarkAsRead": "True", "MoveToFolder": "Newsletters"}}
+{"_case": "삭제만 (읽음 처리 없음)", "EventTime": "2026-12-08T02:11:00Z", "Operation": "New-InboxRule", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"DeleteMessage": "True"}}

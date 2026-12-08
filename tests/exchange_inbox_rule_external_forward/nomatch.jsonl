@@ -1,0 +1,4 @@
+{"_case": "내부 동료에게 전달", "EventTime": "2026-12-08T02:11:00Z", "Operation": "New-InboxRule", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"Name": "team", "ForwardTo": "lee@corp.example"}}
+{"_case": "폴더 이동만 하는 규칙", "EventTime": "2026-12-08T02:11:00Z", "Operation": "New-InboxRule", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"Name": "news", "MoveToFolder": "Newsletters"}}
+{"_case": "내부 수신자를 이름(표시명)으로 지정", "EventTime": "2026-12-08T02:11:00Z", "Operation": "New-InboxRule", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"ForwardTo": "Lee Minji"}}
+{"_case": "규칙 삭제 작업", "EventTime": "2026-12-08T02:11:00Z", "Operation": "Remove-InboxRule", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"Identity": "kim\\1234", "ForwardTo": "x@gmail.com"}}

@@ -1,0 +1,48 @@
+title: Exchange Inbox Rule Forwarding Mail To External Address
+id: cf37ce99-0d2f-4257-bae6-cb0a0546dd3c
+status: experimental
+description: |
+  받은편지함 규칙이 생성·변경되면서 외부 주소로 전달(ForwardTo, ForwardAsAttachmentTo)
+  또는 리디렉션(RedirectTo)하도록 설정된 경우를 탐지한다.
+  OWA XSS(CVE-2026-145693 등)나 계정 탈취 이후 메일을 지속적으로 빼내는 전형적인 후속 행위.
+references:
+  - https://heeoxe.github.io/sec-archive/notes.html?id=CVE-2026-145693
+  - https://attack.mitre.org/techniques/T1114/003/
+author: Cho Heeyeon
+date: 2026-12-08
+tags:
+  - attack.collection
+  - attack.t1114.003
+logsource:
+  product: exchange
+  service: mailbox-audit
+  definition: docs/schema.md 의 평탄화된 사서함·관리자 감사 이벤트
+detection:
+  selection_op:
+    Operation:
+      - New-InboxRule
+      - Set-InboxRule
+      - UpdateInboxRules
+  # 'corp.example' 을 조직의 수락 도메인으로 바꿔서 사용 (도메인이 여러 개면 filter 값을 리스트로)
+  sel_forward:
+    Parameters.ForwardTo|contains: '@'
+  sel_attach:
+    Parameters.ForwardAsAttachmentTo|contains: '@'
+  sel_redirect:
+    Parameters.RedirectTo|contains: '@'
+  filter_forward_internal:
+    Parameters.ForwardTo|endswith: '@corp.example'
+  filter_attach_internal:
+    Parameters.ForwardAsAttachmentTo|endswith: '@corp.example'
+  filter_redirect_internal:
+    Parameters.RedirectTo|endswith: '@corp.example'
+  condition: >-
+    selection_op and (
+      (sel_forward and not filter_forward_internal) or
+      (sel_attach and not filter_attach_internal) or
+      (sel_redirect and not filter_redirect_internal)
+    )
+falsepositives:
+  - 개인 메일로의 자동 전달을 허용하는 조직 (정책상 허용 여부 먼저 확인)
+  - 외부 협력사 공용 주소로 업무 전달을 설정한 경우 — 예외는 사용자·대상 주소 단위로 관리
+level: high

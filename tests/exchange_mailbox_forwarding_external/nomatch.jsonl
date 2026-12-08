@@ -1,0 +1,3 @@
+{"_case": "내부 주소로 전달", "EventTime": "2026-12-08T02:11:00Z", "Operation": "Set-Mailbox", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"ForwardingSmtpAddress": "smtp:lee@corp.example"}}
+{"_case": "전달 해제", "EventTime": "2026-12-08T02:11:00Z", "Operation": "Set-Mailbox", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"ForwardingSmtpAddress": null}}
+{"_case": "다른 사서함 속성 변경", "EventTime": "2026-12-08T02:11:00Z", "Operation": "Set-Mailbox", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"ProhibitSendQuota": "50GB"}}

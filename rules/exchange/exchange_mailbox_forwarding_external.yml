@@ -1,0 +1,29 @@
+title: Exchange Mailbox Forwarding Set To External SMTP Address
+id: 915e92b2-3ff4-4e83-8e57-b011579d58be
+status: experimental
+description: |
+  사서함 단위 전달(Set-Mailbox -ForwardingSmtpAddress)이 외부 주소로 설정된 경우를 탐지한다.
+  받은편지함 규칙과 달리 사용자 화면에서 잘 보이지 않아 장기 유출 경로로 쓰인다.
+references:
+  - https://heeoxe.github.io/sec-archive/notes.html?id=CVE-2026-145693
+  - https://attack.mitre.org/techniques/T1114/003/
+author: Cho Heeyeon
+date: 2026-12-08
+tags:
+  - attack.collection
+  - attack.t1114.003
+logsource:
+  product: exchange
+  service: mailbox-audit
+  definition: docs/schema.md 의 평탄화된 사서함·관리자 감사 이벤트
+detection:
+  selection:
+    Operation: Set-Mailbox
+    Parameters.ForwardingSmtpAddress|contains: '@'
+  # 'corp.example' 을 조직의 수락 도메인으로 교체
+  filter_internal:
+    Parameters.ForwardingSmtpAddress|endswith: '@corp.example'
+  condition: selection and not filter_internal
+falsepositives:
+  - 퇴사자·휴직자 메일을 승인 절차에 따라 외부로 전달하는 경우
+level: high

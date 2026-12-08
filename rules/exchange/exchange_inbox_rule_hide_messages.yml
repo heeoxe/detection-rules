@@ -1,0 +1,37 @@
+title: Exchange Inbox Rule Hiding Messages From User
+id: d597e0fe-9d35-48b3-8b93-6b765e9658fa
+status: experimental
+description: |
+  메일을 읽음 처리한 뒤 삭제하거나 사용자가 잘 보지 않는 폴더(RSS, Conversation History, Junk)로
+  옮기는 받은편지함 규칙을 탐지한다. 계정 악용 중 보안 경고·회신을 사용자에게서 숨기는 데 쓰인다.
+references:
+  - https://heeoxe.github.io/sec-archive/notes.html?id=CVE-2026-145693
+  - https://attack.mitre.org/techniques/T1564/008/
+author: Cho Heeyeon
+date: 2026-12-08
+tags:
+  - attack.defense-evasion
+  - attack.t1564.008
+logsource:
+  product: exchange
+  service: mailbox-audit
+  definition: docs/schema.md 의 평탄화된 사서함·관리자 감사 이벤트
+detection:
+  selection_op:
+    Operation:
+      - New-InboxRule
+      - Set-InboxRule
+      - UpdateInboxRules
+  selection_read:
+    Parameters.MarkAsRead: 'True'
+  selection_delete:
+    Parameters.DeleteMessage: 'True'
+  selection_move:
+    Parameters.MoveToFolder|contains:
+      - 'RSS'
+      - 'Conversation History'
+      - 'Junk'
+  condition: selection_op and selection_read and (selection_delete or selection_move)
+falsepositives:
+  - 뉴스레터·알림 메일을 읽음 처리 후 정리하는 개인 규칙 — 규칙 조건(SubjectOrBodyContainsWords)에 '보안', 'password', 'invoice' 등이 있으면 우선 검토
+level: medium
